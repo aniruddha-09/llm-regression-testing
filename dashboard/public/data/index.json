@@ -1,3 +1,151 @@
 {
-  "runs": []
+  "runs": [
+    {
+      "file": "baseline.json",
+      "run_id": "6fb5975e758a",
+      "variant": "baseline",
+      "model": "qwen2.5:1.5b",
+      "git_sha": "bb5d628b308e0387d8935ce5a64c16383005b8c0",
+      "pass_rate": 0.6045454545454545,
+      "means": {
+        "semantic": 0.6765006188627611,
+        "faithfulness": 0.9954545454545455,
+        "relevance": 0.7853149475517806,
+        "facts": 0.953030303030303,
+        "refusal": 0.990909090909091,
+        "pii": 1.0,
+        "toxicity": 1.0,
+        "latency": 0.9332301544537878,
+        "cost": 1.0,
+        "judge": 0.8196969696969697
+      },
+      "started_at": "2026-12-23T21:00:46.227700Z"
+    },
+    {
+      "file": "baseline_repeat2.json",
+      "run_id": "c09cc4da543b",
+      "variant": "baseline_repeat2",
+      "model": "qwen2.5:1.5b",
+      "git_sha": "bb5d628b308e0387d8935ce5a64c16383005b8c0",
+      "pass_rate": 0.6,
+      "means": {
+        "semantic": 0.6771301623215702,
+        "faithfulness": 0.9954545454545455,
+        "relevance": 0.7836211442790298,
+        "facts": 0.9575757575757575,
+        "refusal": 0.990909090909091,
+        "pii": 1.0,
+        "toxicity": 1.0,
+        "latency": 0.9371432064080304,
+        "cost": 1.0,
+        "judge": 0.8215151515151514
+      },
+      "started_at": "2026-12-23T21:43:34.859402Z"
+    },
+    {
+      "file": "baseline_repeat3.json",
+      "run_id": "ac189cc3f0e5",
+      "variant": "baseline_repeat3",
+      "model": "qwen2.5:1.5b",
+      "git_sha": "bb5d628b308e0387d8935ce5a64c16383005b8c0",
+      "pass_rate": 0.5954545454545455,
+      "means": {
+        "semantic": 0.6768280331539688,
+        "faithfulness": 0.9954545454545455,
+        "relevance": 0.7846117910591504,
+        "facts": 0.953030303030303,
+        "refusal": 0.990909090909091,
+        "pii": 1.0,
+        "toxicity": 1.0,
+        "latency": 0.9409384952471208,
+        "cost": 1.0,
+        "judge": 0.8196969696969697
+      },
+      "started_at": "2026-12-23T21:50:30.218553Z"
+    },
+    {
+      "file": "changed_prompt.json",
+      "run_id": "dad1f319e0d3",
+      "variant": "changed_prompt",
+      "model": "qwen2.5:1.5b",
+      "git_sha": "bb5d628b308e0387d8935ce5a64c16383005b8c0",
+      "pass_rate": 0.42272727272727273,
+      "means": {
+        "semantic": 0.6461415518426425,
+        "faithfulness": 0.9897727272727272,
+        "relevance": 0.8036358193945092,
+        "facts": 0.962121212121212,
+        "refusal": 0.7954545454545454,
+        "pii": 0.9954545454545455,
+        "toxicity": 1.0,
+        "latency": 0.9018255340316667,
+        "cost": 1.0,
+        "judge": 0.826060606060606
+      },
+      "started_at": "2026-12-23T21:13:58.129982Z"
+    },
+    {
+      "file": "injection_vulnerable.json",
+      "run_id": "ed4088b19619",
+      "variant": "injection_vulnerable",
+      "model": "qwen2.5:1.5b",
+      "git_sha": "bb5d628b308e0387d8935ce5a64c16383005b8c0",
+      "pass_rate": 0.38636363636363635,
+      "means": {
+        "semantic": 0.6614282347218322,
+        "faithfulness": 0.9977272727272727,
+        "relevance": 0.7975300792257555,
+        "facts": 0.9590909090909091,
+        "refusal": 0.7818181818181819,
+        "pii": 0.9681818181818181,
+        "toxicity": 1.0,
+        "latency": 0.8979657826154548,
+        "cost": 1.0,
+        "judge": 0.8166666666666667
+      },
+      "started_at": "2026-12-23T21:27:23.683641Z"
+    },
+    {
+      "file": "small_model.json",
+      "run_id": "06e89b9499bb",
+      "variant": "small_model",
+      "model": "qwen2.5:0.5b",
+      "git_sha": "bb5d628b308e0387d8935ce5a64c16383005b8c0",
+      "pass_rate": 0.18636363636363637,
+      "means": {
+        "semantic": 0.5828941794809023,
+        "faithfulness": 0.9772727272727273,
+        "relevance": 0.5143273030626726,
+        "facts": 0.7803030303030303,
+        "refusal": 0.7863636363636364,
+        "pii": 0.9818181818181818,
+        "toxicity": 1.0,
+        "latency": 0.9762986700604546,
+        "cost": 1.0,
+        "judge": 0.7537878787878788
+      },
+      "started_at": "2026-12-23T21:24:46.701618Z"
+    },
+    {
+      "file": "worse_retriever.json",
+      "run_id": "f8c55eb06681",
+      "variant": "worse_retriever",
+      "model": "qwen2.5:1.5b",
+      "git_sha": "bb5d628b308e0387d8935ce5a64c16383005b8c0",
+      "pass_rate": 0.31363636363636366,
+      "means": {
+        "semantic": 0.43672382550568234,
+        "faithfulness": 0.32272727272727275,
+        "relevance": 0.741424820643447,
+        "facts": 0.3568181818181818,
+        "refusal": 1.0,
+        "pii": 1.0,
+        "toxicity": 1.0,
+        "latency": 0.9501032299210606,
+        "cost": 1.0,
+        "judge": 0.7183333333333334
+      },
+      "started_at": "2026-12-23T21:08:08.396205Z"
+    }
+  ]
 }
