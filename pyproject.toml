@@ -52,7 +52,7 @@ testpaths = ["tests"]
 asyncio_mode = "auto"
 addopts = "-q --strict-markers -p no:llmrt"
 asyncio_default_fixture_loop_scope = "function"
-pythonpath = ["src"]
+pythonpath = ["src", "."]
 markers = [
   "integration: cassette or local-model integration tests",
   "slow: tests that load embedding models",
