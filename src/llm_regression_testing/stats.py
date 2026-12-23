@@ -80,6 +80,18 @@ def agreement_rate(human: list[bool], model: list[bool]) -> float:
     return sum(1 for h, m in zip(human, model, strict=True) if h == m) / len(human)
 
 
+def wilson_interval(successes: int, n: int, z: float = 1.96) -> tuple[float, float]:
+    if n <= 0:
+        return 0.0, 0.0
+    phat = successes / n
+    denom = 1.0 + z**2 / n
+    centre = phat + z**2 / (2.0 * n)
+    margin = z * math.sqrt((phat * (1.0 - phat) + z**2 / (4.0 * n)) / n)
+    low = max(0.0, (centre - margin) / denom)
+    high = min(1.0, (centre + margin) / denom)
+    return low, high
+
+
 def pearson_corr(xs: list[float], ys: list[float]) -> float | None:
     if len(xs) != len(ys) or len(xs) < 2:
         return None
