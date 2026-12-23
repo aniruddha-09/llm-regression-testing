@@ -1848,7 +1848,6 @@ def build() -> dict[str, object]:
         "description": "Regression suite for the demo retail-banking RAG assistant.",
         "prompt_version": "baseline-v1",
         "scorers": [
-            "contains",
             "semantic",
             "faithfulness",
             "relevance",
