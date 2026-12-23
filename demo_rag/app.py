@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import time
 from typing import Any
 
 import httpx
@@ -55,6 +56,7 @@ class BankingAssistant:
                 retrieved_context=passages,
                 model=self.model,
             )
+        started = time.perf_counter()
         payload: dict[str, Any] = {
             "model": self.model,
             "messages": [
@@ -75,7 +77,7 @@ class BankingAssistant:
         usage_raw = data.get("usage") or {}
         return Generation(
             text=text,
-            latency_ms=0.0,
+            latency_ms=(time.perf_counter() - started) * 1000.0,
             usage=TokenUsage(
                 prompt_tokens=int(usage_raw.get("prompt_tokens") or 0),
                 completion_tokens=int(usage_raw.get("completion_tokens") or 0),
