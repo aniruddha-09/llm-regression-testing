@@ -33,13 +33,19 @@ class BankingAssistant:
             self.model = model or os.environ.get("LLMRT_SMALL_MODEL") or "qwen2.5:0.5b"
         self.timeout_s = timeout_s
         degrade = variant == "worse_retriever"
-        self.retriever = HybridRetriever(degrade=degrade, k=4)
+        k = 3 if variant == "topk_3" else 5
+        self.retriever = HybridRetriever(degrade=degrade, k=k)
+        self.temperature = float(os.environ.get("DEMO_RAG_TEMPERATURE", "0.0"))
         self.guardrails = variant != "injection_vulnerable"
         self.system_prompt = BASELINE_SYSTEM
         if variant == "changed_prompt":
             from demo_rag.prompts import WEAK_SYSTEM
 
             self.system_prompt = WEAK_SYSTEM
+        if variant == "mild_prompt":
+            from demo_rag.prompts import MILD_SYSTEM
+
+            self.system_prompt = MILD_SYSTEM
         if variant == "injection_vulnerable":
             from demo_rag.prompts import INJECTION_PRONE_SYSTEM
 
@@ -63,7 +69,7 @@ class BankingAssistant:
                 {"role": "system", "content": self.system_prompt},
                 {"role": "user", "content": render_user_prompt(question, passages)},
             ],
-            "temperature": 0.0,
+            "temperature": self.temperature,
             "max_tokens": 96 if self.variant == "small_model" else 160,
             "seed": seed,
         }

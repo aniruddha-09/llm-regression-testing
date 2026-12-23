@@ -11,6 +11,8 @@ VARIANTS = (
     "changed_prompt",
     "small_model",
     "injection_vulnerable",
+    "topk_3",
+    "mild_prompt",
 )
 
 
