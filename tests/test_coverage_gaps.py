@@ -136,6 +136,9 @@ def test_embedder_fallback_and_fake_transformer(monkeypatch: pytest.MonkeyPatch)
     loaded = load_embedder(prefer_transformer=True)
     assert isinstance(loaded, SentenceTransformerEmbedder)
 
+    import llm_regression_testing.embeddings as embedding_module
+
+    embedding_module._DEFAULT_EMBEDDER = None
     monkeypatch.delitem(sys.modules, "sentence_transformers", raising=False)
 
     def explode(*_args: object, **_kwargs: object) -> None:

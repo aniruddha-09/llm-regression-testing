@@ -21,6 +21,10 @@ jobs:
         run: |
           python -m pip install -U pip
           pip install -e ".[dev]"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: minilm-l6-v2-${{ runner.os }}
       - name: Replay cassette suite
         run: |
           llmrt run \
