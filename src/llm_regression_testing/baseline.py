@@ -115,7 +115,7 @@ def compare_runs(
     for delta in metric_deltas:
         if delta.failed:
             reasons.append(
-                f"{delta.slice_name} {delta.metric} dropped {delta.delta:.4f} "
+                f"{delta.slice_name} {delta.metric} dropped {-delta.delta:.4f} "
                 f"(threshold {delta.threshold:.4f}, p={delta.p_value:.4f})"
             )
 
@@ -125,6 +125,9 @@ def compare_runs(
         reasons.append(f"candidate missing cases: {', '.join(missing[:8])}")
     if extra:
         reasons.append(f"candidate has unexpected cases: {', '.join(extra[:8])}")
+    candidate_errors = [case.case_id for case in candidate.cases if case.error]
+    if candidate_errors:
+        reasons.append(f"candidate case errors: {', '.join(candidate_errors[:8])}")
 
     gate_passed = not reasons
     return ComparisonResult(
