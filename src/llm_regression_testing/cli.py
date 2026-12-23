@@ -134,14 +134,24 @@ def _make_adapter(
         if not args.cassette:
             raise ValueError("--cassette path is required for cassette adapter")
         mode = "record" if args.record or args.command == "record" else "replay"
+        prompt_version = getattr(args, "prompt_version", "unspecified")
         if mode == "replay":
-            return CassetteAdapter(args.cassette, mode="replay", model=args.model)
-        return CassetteAdapter(args.cassette, inner=inner, mode=mode, model=args.model)
+            return CassetteAdapter(
+                args.cassette, mode="replay", model=args.model, prompt_version=prompt_version
+            )
+        return CassetteAdapter(
+            args.cassette,
+            inner=inner,
+            mode=mode,
+            model=args.model,
+            prompt_version=prompt_version,
+        )
     return inner
 
 
 async def _cmd_run(args: argparse.Namespace) -> int:
     suite = load_suite(args.suite)
+    args.prompt_version = suite.prompt_version
     adapter = _make_adapter(args)
     embedder = load_embedder(prefer_transformer=bool(args.embeddings))
     scorers = build_scorers(suite.scorers, embedder=embedder)

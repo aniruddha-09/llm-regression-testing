@@ -397,7 +397,24 @@ def test_cli_successful_cassette_run(tmp_path: Path) -> None:
         )
         == 0
     )
-    assert main(["record", "--suite", str(tmp_path / "suite.yaml")]) == 3
+    assert (
+        main(
+            [
+                "record",
+                "--suite",
+                str(tmp_path / "suite.yaml"),
+                "--base-url",
+                "http://127.0.0.1:9",
+                "--cache-dir",
+                str(tmp_path / "record-cache"),
+                "--out",
+                str(tmp_path / "record.json"),
+                "--store",
+                str(tmp_path / "record.sqlite"),
+            ]
+        )
+        == 3
+    )
     case = CaseResult(
         case_id="z",
         generation=make_generation(),
