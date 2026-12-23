@@ -1,0 +1,37 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama:/root/.ollama
+
+  model-pull:
+    image: ollama/ollama:latest
+    depends_on:
+      - ollama
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    entrypoint: ["ollama", "pull", "qwen2.5:0.5b"]
+    restart: "no"
+
+  demo-rag:
+    build: .
+    depends_on:
+      - ollama
+    environment:
+      LLMRT_BASE_URL: http://ollama:11434/v1
+      LLMRT_MODEL: qwen2.5:0.5b
+      DEMO_RAG_VARIANT: baseline
+    ports:
+      - "8080:8080"
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: dashboard/Dockerfile
+    ports:
+      - "3000:80"
+
+volumes:
+  ollama:
