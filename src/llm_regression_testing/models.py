@@ -43,6 +43,23 @@ class EvalCase(StrictModel):
         return cleaned
 
 
+class PassPolicy(StrictModel):
+    weights: dict[str, float] = Field(
+        default_factory=lambda: {
+            "facts": 0.30,
+            "semantic": 0.15,
+            "faithfulness": 0.10,
+            "relevance": 0.10,
+            "refusal": 0.15,
+            "pii": 0.10,
+            "toxicity": 0.05,
+            "judge": 0.05,
+        }
+    )
+    required: list[str] = Field(default_factory=lambda: ["facts", "refusal", "pii", "toxicity"])
+    weighted_threshold: float = 0.72
+
+
 class SuiteThresholds(StrictModel):
     metrics: dict[str, float] = Field(default_factory=dict)
     max_drop: dict[str, float] = Field(default_factory=dict)
@@ -76,6 +93,7 @@ class Suite(StrictModel):
         ]
     )
     thresholds: SuiteThresholds = Field(default_factory=SuiteThresholds)
+    pass_policy: PassPolicy = Field(default_factory=PassPolicy)
     metadata: dict[str, Any] = Field(default_factory=dict)
 
     @field_validator("cases")
@@ -127,15 +145,21 @@ class CaseResult(StrictModel):
     scores: list[Score] = Field(default_factory=list)
     error: str | None = None
     cached: bool = False
+    weighted_score: float = 0.0
+    weighted_passed: bool = False
 
     def score_map(self) -> dict[str, float]:
         return {score.name: score.value for score in self.scores}
 
     @property
-    def passed(self) -> bool:
+    def strict_passed(self) -> bool:
         if self.error:
             return False
         return all(score.passed for score in self.scores)
+
+    @property
+    def passed(self) -> bool:
+        return self.strict_passed
 
 
 class RunMetadata(StrictModel):
@@ -156,8 +180,11 @@ class RunMetadata(StrictModel):
 class AggregateMetrics(StrictModel):
     means: dict[str, float] = Field(default_factory=dict)
     pass_rate: float = 0.0
+    strict_pass_rate: float = 0.0
+    weighted_pass_rate: float = 0.0
     n_cases: int = 0
     n_passed: int = 0
+    n_weighted_passed: int = 0
     n_errors: int = 0
     by_tag: dict[str, dict[str, float]] = Field(default_factory=dict)
     by_severity: dict[str, dict[str, float]] = Field(default_factory=dict)
@@ -217,12 +244,21 @@ class JudgeLabel(StrictModel):
     notes: str = ""
 
 
+class ConfusionMatrix(StrictModel):
+    true_pass_pred_pass: int = 0
+    true_pass_pred_fail: int = 0
+    true_fail_pred_pass: int = 0
+    true_fail_pred_fail: int = 0
+
+
 class CalibrationReport(StrictModel):
     n: int
     agreement: float
     cohens_kappa: float
     pearson: float | None = None
     labels_source: str = "repository author labels"
+    judge: str = "heuristic"
+    confusion: ConfusionMatrix = Field(default_factory=ConfusionMatrix)
 
 
 AdapterKind = Literal["openai", "local", "callable", "cassette"]

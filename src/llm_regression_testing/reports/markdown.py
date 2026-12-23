@@ -19,8 +19,10 @@ def render_markdown_summary(
         f"- Prompt version: `{run.metadata.prompt_version}`",
         f"- Dataset hash: `{run.metadata.dataset_hash[:12]}`",
         f"- Git SHA: `{run.metadata.git_sha[:12]}`",
-        f"- Pass rate: **{run.aggregates.pass_rate:.1%}** "
+        f"- Strict pass rate: **{run.aggregates.strict_pass_rate:.1%}** "
         f"({run.aggregates.n_passed}/{run.aggregates.n_cases})",
+        f"- Weighted pass rate: **{run.aggregates.weighted_pass_rate:.1%}** "
+        f"({run.aggregates.n_weighted_passed}/{run.aggregates.n_cases})",
         "",
         "### Aggregate scores",
         "",

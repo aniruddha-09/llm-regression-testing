@@ -14,12 +14,15 @@ def compute_aggregates(cases: list[CaseResult]) -> AggregateMetrics:
     tag_values: dict[str, dict[str, list[float]]] = defaultdict(lambda: defaultdict(list))
     sev_values: dict[str, dict[str, list[float]]] = defaultdict(lambda: defaultdict(list))
     n_passed = 0
+    n_weighted = 0
     n_errors = 0
     for case in cases:
         if case.error:
             n_errors += 1
         if case.passed:
             n_passed += 1
+        if case.weighted_passed:
+            n_weighted += 1
         for name, value in case.score_map().items():
             metric_values[name].append(value)
             for tag in case.tags:
@@ -37,8 +40,11 @@ def compute_aggregates(cases: list[CaseResult]) -> AggregateMetrics:
     return AggregateMetrics(
         means=means,
         pass_rate=n_passed / len(cases),
+        strict_pass_rate=n_passed / len(cases),
+        weighted_pass_rate=n_weighted / len(cases),
         n_cases=len(cases),
         n_passed=n_passed,
+        n_weighted_passed=n_weighted,
         n_errors=n_errors,
         by_tag=by_tag,
         by_severity=by_severity,

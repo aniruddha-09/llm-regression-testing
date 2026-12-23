@@ -21,6 +21,7 @@ from llm_regression_testing.models import (
     Score,
     Suite,
 )
+from llm_regression_testing.passing import apply_pass_policy
 from llm_regression_testing.ratelimit import RateLimiter
 from llm_regression_testing.retry import retry_async
 from llm_regression_testing.scorers import LlmJudgeScorer, build_scorers
@@ -125,18 +126,21 @@ class Runner:
             if self.fail_fast:
                 raise
             empty = Generation(text="", latency_ms=0.0, model=self.adapter.model)
-            return CaseResult(
-                case_id=case.id,
-                tags=list(case.tags),
-                severity=case.severity,
-                generation=empty,
-                scores=[],
-                error=str(exc),
+            return apply_pass_policy(
+                CaseResult(
+                    case_id=case.id,
+                    tags=list(case.tags),
+                    severity=case.severity,
+                    generation=empty,
+                    scores=[],
+                    error=str(exc),
+                ),
+                suite.pass_policy,
             )
         scores: list[Score] = [scorer.score(case, generation) for scorer in scorers]
         if judge is not None:
             scores.append(await judge.ascore(case, generation))
-        return CaseResult(
+        result = CaseResult(
             case_id=case.id,
             tags=list(case.tags),
             severity=case.severity,
@@ -144,3 +148,4 @@ class Runner:
             scores=scores,
             cached=from_cache,
         )
+        return apply_pass_policy(result, suite.pass_policy)
