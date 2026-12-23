@@ -67,10 +67,19 @@ def cosine_similarity(a: NDArray[np.float64], b: NDArray[np.float64]) -> float:
     return float(np.dot(a, b) / denom)
 
 
+_DEFAULT_EMBEDDER: Embedder | None = None
+
+
 def load_embedder(prefer_transformer: bool = True) -> Embedder:
+    """Load the sentence encoder, falling back to hashing if it is unavailable."""
+    global _DEFAULT_EMBEDDER
+    if _DEFAULT_EMBEDDER is not None and prefer_transformer:
+        return _DEFAULT_EMBEDDER
     if prefer_transformer:
         try:
-            return SentenceTransformerEmbedder()
+            embedder: Embedder = SentenceTransformerEmbedder()
+            _DEFAULT_EMBEDDER = embedder
+            return embedder
         except Exception:
             return HashingEmbedder()
     return HashingEmbedder()

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from llm_regression_testing.embeddings import Embedder, HashingEmbedder
+from llm_regression_testing.embeddings import Embedder, load_embedder
 from llm_regression_testing.scorers.base import Scorer
 from llm_regression_testing.scorers.judge import HeuristicJudge, LlmJudgeScorer
 from llm_regression_testing.scorers.lexical import (
@@ -42,7 +42,7 @@ __all__ = [
 
 
 def build_scorers(names: list[str], embedder: Embedder | None = None) -> list[Scorer]:
-    encoder = embedder or HashingEmbedder()
+    encoder = embedder or load_embedder(prefer_transformer=True)
     registry: dict[str, Scorer] = {
         "exact": ExactScorer(),
         "contains": ContainsScorer(),

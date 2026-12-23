@@ -113,7 +113,17 @@ def _add_run_flags(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--html-out", default=None)
     parser.add_argument("--junit-out", default=None)
     parser.add_argument("--markdown-out", default=None)
-    parser.add_argument("--embeddings", action="store_true")
+    parser.add_argument(
+        "--hash-embeddings",
+        action="store_true",
+        help="Use the hashing embedder instead of the local sentence encoder",
+    )
+    parser.add_argument(
+        "--judge",
+        choices=["heuristic", "ollama"],
+        default="heuristic",
+        help="Judge backend. ollama uses the local Qwen model.",
+    )
     parser.add_argument("--record", action="store_true")
     parser.set_defaults(record=False)
 
@@ -153,9 +163,16 @@ async def _cmd_run(args: argparse.Namespace) -> int:
     suite = load_suite(args.suite)
     args.prompt_version = suite.prompt_version
     adapter = _make_adapter(args)
-    embedder = load_embedder(prefer_transformer=bool(args.embeddings))
+    embedder = load_embedder(prefer_transformer=not bool(args.hash_embeddings))
     scorers = build_scorers(suite.scorers, embedder=embedder)
-    judge = LlmJudgeScorer() if "judge" in suite.scorers else None
+    judge = None
+    if "judge" in suite.scorers:
+        if args.judge == "ollama":
+            from llm_regression_testing.scorers.judge import OllamaJudge
+
+            judge = LlmJudgeScorer(OllamaJudge(model=args.model, base_url=args.base_url))
+        else:
+            judge = LlmJudgeScorer()
     runner = Runner(
         adapter,
         scorers=scorers,
