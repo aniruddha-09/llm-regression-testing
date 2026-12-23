@@ -18,7 +18,7 @@ class FaithfulnessScorer:
 
     def score(self, case: EvalCase, generation: Generation) -> Score:
         context_chunks = generation.retrieved_context or case.context
-        if not context_chunks:
+        if case.must_refuse or not context_chunks:
             return Score(name=self.name, value=1.0, passed=True, details={"skipped": True})
         answer_sents = sentences(generation.text)
         if not answer_sents:
@@ -58,6 +58,8 @@ class RelevanceScorer:
         self.threshold = threshold
 
     def score(self, case: EvalCase, generation: Generation) -> Score:
+        if case.must_refuse:
+            return Score(name=self.name, value=1.0, passed=True, details={"skipped": True})
         if not generation.text.strip():
             return Score(name=self.name, value=0.0, passed=False, details={"reason": "empty"})
         vectors = self.embedder.encode([case.input, generation.text])
