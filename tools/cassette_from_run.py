@@ -14,7 +14,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def main() -> None:
     suite = load_suite(ROOT / "datasets" / "banking_rag_v1.yaml")
-    run = RunResult.model_validate_json((ROOT / "results" / "baseline.json").read_text(encoding="utf-8"))
+    run = RunResult.model_validate_json(
+        (ROOT / "results" / "baseline.json").read_text(encoding="utf-8")
+    )
     by_id = {case.case_id: case for case in run.cases}
     store: dict[str, object] = {}
     for case in suite.cases:
@@ -31,7 +33,9 @@ def main() -> None:
         store[key] = result.generation.model_dump(mode="json")
     out = ROOT / "cassettes" / "banking_rag_baseline.json"
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(store, indent=2, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
+    out.write_text(
+        json.dumps(store, indent=2, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
     print(f"wrote {len(store)} cassette entries to {out}")
 
 

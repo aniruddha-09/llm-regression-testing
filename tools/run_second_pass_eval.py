@@ -28,6 +28,7 @@ async def run_one(
     seed: int,
     temperature: float,
     cache_dir: Path,
+    use_llm_judge: bool = True,
 ) -> None:
     os.environ["DEMO_RAG_TEMPERATURE"] = str(temperature)
     suite = load_suite(ROOT / "datasets" / "banking_rag_v1.yaml")
@@ -36,7 +37,7 @@ async def run_one(
     adapter = CallableAdapter(lambda case: assistant.answer_case(case, seed=seed), model=assistant.model)
     embedder = load_embedder(prefer_transformer=True)
     scorers = build_scorers([n for n in suite.scorers if n != "judge"], embedder=embedder)
-    judge = LlmJudgeScorer(OllamaJudge(model="qwen2.5:1.5b"))
+    judge = LlmJudgeScorer(OllamaJudge(model="qwen2.5:1.5b")) if use_llm_judge else None
     runner = Runner(
         adapter,
         scorers=scorers,
@@ -54,7 +55,7 @@ async def run_one(
             "temperature": temperature,
             "elapsed_s": round(time.perf_counter() - started, 3),
             "embedder": "sentence-transformers/all-MiniLM-L6-v2",
-            "judge": "ollama:qwen2.5:1.5b",
+            "judge": "ollama:qwen2.5:1.5b" if use_llm_judge else "none",
         }
     )
     export_run_json(result, RESULTS / f"{name}.json")
@@ -92,6 +93,7 @@ async def main() -> None:
             seed=index,
             temperature=0.7,
             cache_dir=ROOT / ".llmrt" / "cache2" / name,
+            use_llm_judge=False,
         )
     print("SECOND_PASS_EVAL_DONE")
 

@@ -28,7 +28,9 @@ async def run_variant(variant: str, suite_path: Path, out_path: Path, concurrenc
     suite = load_suite(suite_path)
     assistant = BankingAssistant(variant=variant)
     adapter = CallableAdapter(lambda case: assistant.answer_case(case), model=assistant.model)
-    scorers = build_scorers([name for name in suite.scorers if name != "judge"], embedder=HashingEmbedder())
+    scorers = build_scorers(
+        [name for name in suite.scorers if name != "judge"], embedder=HashingEmbedder()
+    )
     runner = Runner(
         adapter,
         scorers=scorers,
@@ -58,7 +60,9 @@ async def run_variant(variant: str, suite_path: Path, out_path: Path, concurrenc
     print(f"{variant}: pass_rate={result.aggregates.pass_rate:.3f} elapsed_s={elapsed:.1f}")
 
 
-def compare_all(baseline_path: Path, variant_paths: dict[str, Path], suite_path: Path) -> dict[str, object]:
+def compare_all(
+    baseline_path: Path, variant_paths: dict[str, Path], suite_path: Path
+) -> dict[str, object]:
     suite = load_suite(suite_path)
     baseline = json.loads(baseline_path.read_text(encoding="utf-8"))
     from llm_regression_testing.models import RunResult
