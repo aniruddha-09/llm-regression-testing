@@ -43,7 +43,7 @@ jobs:
         continue-on-error: true
         run: |
           llmrt gate \
-            --baseline results/baseline.json \
+            --baseline results/baseline_ci.json \
             --candidate results/ci_candidate.json \
             --suite datasets/banking_rag_v1.yaml \
             --markdown-out results/ci_gate.md
