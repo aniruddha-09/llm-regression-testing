@@ -30,6 +30,7 @@ def main() -> None:
                 "model": payload["metadata"]["model"],
                 "git_sha": payload["metadata"]["git_sha"],
                 "pass_rate": payload["aggregates"]["pass_rate"],
+                "weighted_pass_rate": payload["aggregates"].get("weighted_pass_rate", payload["aggregates"]["pass_rate"]),
                 "means": payload["aggregates"]["means"],
                 "started_at": payload["metadata"]["started_at"],
             }

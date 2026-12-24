@@ -26,8 +26,8 @@ export default async function HomePage() {
         <div className="card">
           <div className="text-sm text-slate-500">Gate false-positive rate</div>
           <div className="mt-2 text-3xl font-semibold">
-            {typeof summary?.false_positive_rate === "number"
-              ? pct(summary.false_positive_rate)
+            {typeof (summary?.false_positive as { rate?: number } | undefined)?.rate === "number"
+              ? pct((summary?.false_positive as { rate: number }).rate)
               : "n/a"}
           </div>
         </div>
