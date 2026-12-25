@@ -1,5 +1,7 @@
 # llm-regression-testing
 
+Live HTML report: https://aniruddha-09.github.io/llm-regression-testing/
+
 llm-regression-testing is a regression harness for LLM and RAG applications. It treats prompts, retrievers, models, and guardrails as a system under test: a versioned golden suite is executed, scored, stored, and compared with a baseline. A CI gate fails a change only when a quality drop is both larger than the configured threshold and statistically significant.
 
 The repository includes a demo retail-banking assistant over synthetic policy notes, a 220-case suite, deliberately regressed variants, and measured results from a local CPU model.
